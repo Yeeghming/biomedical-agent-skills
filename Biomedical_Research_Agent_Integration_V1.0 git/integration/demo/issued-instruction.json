@@ -1,0 +1,295 @@
+{
+  "schema": "biomedical-workbench/instruction",
+  "version": 1,
+  "language": "en",
+  "feedbackIdentity": {
+    "projectId": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+    "instructionId": "I-1e8d6bc1-d6bb-4984-9378-c5cf667fa781",
+    "projectRevision": 1,
+    "stageId": "S02",
+    "taskId": "T-e8110686-fff5-4107-9b92-04f149ae19f9"
+  },
+  "feedbackProtocol": "biomedical-workbench/agent-feedback",
+  "ghFastA": {
+    "skills": [
+      {
+        "id": "S07",
+        "slug": "scientific-data-audit",
+        "version": "0.5.1-alpha",
+        "path": "Biomedical_Agent_Skills/scientific-data-audit/SKILL.md",
+        "content": "---\r\nname: scientific-data-audit\r\ndescription: \"Audit biomedical tabular data for missingness, duplicate identifiers and sample accounting.\"\r\n---\r\n\r\n# scientific-data-audit\r\n\r\n## Scope\r\nUse when checking the integrity of a specified dataset before analysis. Do not use to choose a statistical model or claim clinical findings.\r\n\r\n## Inputs\r\nAuthorized dataset or aggregate audit, data dictionary, row unit, identifier columns, missing-value conventions, inclusion/exclusion steps and expected counts. Do not request patient identifiers when aggregates suffice.\r\n\r\n## Procedure and decisions\r\n1. Record source, extraction date, version, unit of analysis and authorized scope. State whether identifiers should be unique per person, visit or composite key.\r\n2. Count rows and distinct keys; separate missing keys from duplicate nonempty keys. A repeated person ID is not automatically an error in longitudinal data. List duplicate groups for review without deleting rows.\r\n3. For each field count missing values and denominator; distinguish blank, explicit missing codes and genuine zero using the dictionary. Report unmapped codes as unresolved.\r\n4. Compare values with supplied permissible ranges and types. Flag violations, not automatic exclusions.\r\n5. Construct sample accounting: starting rows minus each mutually exclusive exclusion equals final rows; separately report persons and rows when units differ. If reasons overlap, reconcile before subtraction.\r\n6. Return counts, denominators, examples only where authorized, provenance, unresolved items and recommended verification. Do not alter source data.\r\n\r\n## Exceptions and tests\r\n- Synthetic normal: three unique visits, one blank age; expect three rows, one missing age and no duplicate visit key.\r\n- Synthetic exception: two visits share a person ID but have distinct visit IDs; do not label them duplicate visits. Missing dictionary or inconsistent counts: flag blocked decisions and do not invent explanations.\r\n\r\n## Output\r\nComplete template.json and include limitations and unresolved questions. Do not fabricate data, references, or execution results.\r\n\r\nC06 `data-audit` counts blank cells and duplicate nonempty single keys; it does not calculate ranges, composite keys or sample conservation. Use other validated computation or human review for unsupported checks.\r\nDo not trigger: Choosing a statistical model.\r\n\r\n## Integrated tool handoff\r\nC06 data-audit accepts repeated --key flags and optional --rules for explicit markers, field rules and comparisons. Rule record numbers are logical CSV records including the header. Review analysis-unit assumptions with S12.\r\n"
+      }
+    ],
+    "tool": {
+      "command": "data-audit",
+      "args": {
+        "csv_file": "example/visits.csv",
+        "key": "subject\nvisit",
+        "rules": "example/audit_rules.json"
+      },
+      "output": "../integration/demo/c06-raw.json",
+      "shell": "PowerShell",
+      "commandLine": "python -B ./toolkit.py data-audit 'example/visits.csv' --key 'subject' --key 'visit' --rules 'example/audit_rules.json' | Set-Content -LiteralPath '../integration/demo/c06-raw.json' -Encoding utf8",
+      "cwd": "Scientific_Research_Toolkit"
+    }
+  },
+  "project": {
+    "name": "Simulated Blood Pressure Cohort",
+    "type": "observational",
+    "stage": "Results and figure review",
+    "objective": "Estimate the association between weekly activity and systolic blood pressure in a fully simulated adult cohort.",
+    "directory": "./simulated-bp-study/",
+    "issue": "Do the illustrative figure labels match the synthetic variable dictionary?",
+    "freeze": "partial"
+  },
+  "task": {
+    "preset": "custom",
+    "title": "Synthetic Toolkit audit",
+    "objective": "Audit the frozen synthetic CSV with C06.",
+    "inputs": "example/visits.csv\nexample/audit_rules.json",
+    "actions": ""
+  },
+  "agent": {
+    "role": "Biomedical data quality analyst",
+    "model": "User-selected local or hosted model",
+    "reasoning": "medium",
+    "complexity": "medium",
+    "read": [
+      "./example/"
+    ],
+    "write": [
+      "../integration/demo/"
+    ],
+    "prohibited": "Do not infer patient identities, invent observations, overwrite source data or change frozen definitions.",
+    "localFirst": true,
+    "network": false,
+    "rawEdit": false,
+    "advance": false
+  },
+  "workflow": {
+    "stage": {
+      "id": "S02",
+      "name": "Results and figure review",
+      "objective": "Prepare and review illustrative outputs.",
+      "status": "progress",
+      "prerequisites": "",
+      "acceptance": "Verify the simulated labels and capture author review.",
+      "blocker": "",
+      "legacyStage": "",
+      "decision": null
+    },
+    "task": {
+      "id": "T-e8110686-fff5-4107-9b92-04f149ae19f9",
+      "name": "Synthetic Toolkit audit",
+      "objective": "Audit the frozen synthetic CSV with C06.",
+      "status": "pending",
+      "inputs": "example/visits.csv\nexample/audit_rules.json",
+      "actions": "",
+      "tests": "",
+      "readback": "",
+      "deliverables": "integration/demo/c06-raw.json",
+      "evidence": "",
+      "acceptance": "User reviews the actual rule findings.",
+      "blocker": "",
+      "required": true,
+      "approval": "none",
+      "stageId": "S02"
+    },
+    "authorizedStageId": "S02",
+    "authorizedStageName": "Results and figure review",
+    "hasExplicitExecution": true,
+    "blockers": [],
+    "activeFreezes": [
+      {
+        "id": "F01",
+        "stageId": "S01",
+        "assetId": "",
+        "object": "Outcome and source identifiers",
+        "content": "Primary outcome: systolic blood pressure in mmHg. Study IDs are immutable.",
+        "version": "demo-1",
+        "evidence": "protocol/analysis-plan.md",
+        "status": "active",
+        "approver": "Simulated author",
+        "date": "2026-01-15T10:00:00.000Z",
+        "limits": "Keep units and research IDs unchanged.",
+        "exceptions": []
+      },
+      {
+        "id": "F02",
+        "stageId": "S02",
+        "assetId": "A-C1",
+        "object": "Figure 1A reference",
+        "content": "Keep the approved simulated reference candidate and label mapping.",
+        "version": "demo-1",
+        "evidence": "embedded:reference",
+        "status": "active",
+        "approver": "Simulated author",
+        "date": "2026-01-15T10:00:00.000Z",
+        "limits": "Replacement requires explicit full release and an author decision.",
+        "exceptions": []
+      }
+    ],
+    "requireFreezeScopeClarification": false
+  },
+  "qa": {
+    "files": [
+      "integration/demo/c06-raw.json"
+    ],
+    "formats": "",
+    "tests": "",
+    "science": "",
+    "acceptance": "User reviews the actual rule findings.",
+    "readback": [],
+    "stop": "Stop at the task boundary or if a freeze or permission is unclear.",
+    "failure": "Record the failure and its evidence. Request a decision before expanding scope."
+  },
+  "review": {
+    "assets": [
+      {
+        "id": "A-F1",
+        "kind": "figure",
+        "stageId": "S02",
+        "taskId": "",
+        "parentId": "",
+        "figureType": "main",
+        "preference": "none",
+        "name": "Figure 1 · Simulated activity overview",
+        "version": "demo-1",
+        "path": "",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": false,
+        "required": false,
+        "decision": null
+      },
+      {
+        "id": "A-P1",
+        "kind": "panel",
+        "stageId": "S02",
+        "taskId": "",
+        "parentId": "A-F1",
+        "figureType": "main",
+        "preference": "none",
+        "name": "Panel A · Activity labels",
+        "version": "demo-1",
+        "path": "",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": false,
+        "required": false,
+        "decision": null
+      },
+      {
+        "id": "A-P2",
+        "kind": "panel",
+        "stageId": "S02",
+        "taskId": "",
+        "parentId": "A-F1",
+        "figureType": "main",
+        "preference": "none",
+        "name": "Panel B · Audit summary",
+        "version": "demo-1",
+        "path": "",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": false,
+        "required": false,
+        "decision": null
+      },
+      {
+        "id": "A-C1",
+        "kind": "candidate",
+        "stageId": "S02",
+        "taskId": "T03",
+        "parentId": "A-P1",
+        "figureType": "main",
+        "preference": "primary",
+        "name": "Reference candidate",
+        "version": "demo-1",
+        "path": "embedded:reference",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": true,
+        "required": true,
+        "decision": {
+          "status": "approved",
+          "actor": "Simulated author",
+          "at": "2026-01-15T10:00:00.000Z",
+          "note": "Use the labels and layout shown in the illustrated reference.",
+          "reason": "Group labels match the demonstration dictionary."
+        }
+      },
+      {
+        "id": "A-C4",
+        "kind": "candidate",
+        "stageId": "S02",
+        "taskId": "",
+        "parentId": "A-P2",
+        "figureType": "main",
+        "preference": "primary",
+        "name": "Illustrative audit overview",
+        "version": "demo-1",
+        "path": "embedded:overview",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": true,
+        "required": false,
+        "decision": null
+      },
+      {
+        "id": "A-F2",
+        "kind": "figure",
+        "stageId": "S02",
+        "taskId": "",
+        "parentId": "",
+        "figureType": "supplement",
+        "preference": "none",
+        "name": "Figure S1 · Supplementary checks",
+        "version": "demo-1",
+        "path": "",
+        "provenance": "Entirely simulated illustration or fixture reference.",
+        "actual": false,
+        "required": false,
+        "decision": null
+      }
+    ],
+    "comments": []
+  },
+  "authorization": {
+    "permittedStage": "S02",
+    "automaticAdvance": false,
+    "requestedAutomaticAdvance": false,
+    "executionAuthorized": true,
+    "requireExplicitStageAuthorization": true,
+    "reviewFrozenChanges": true,
+    "frozenScientificContent": "Primary outcome: systolic blood pressure in mmHg. Study IDs are immutable.\n\nKeep the approved simulated reference candidate and label mapping.",
+    "requireFreezeScopeClarification": false,
+    "requireReviewForUnspecifiedScope": true
+  },
+  "skills": {
+    "selected": [
+      {
+        "id": "dictionary",
+        "name": "Data dictionary",
+        "rule": "Record variable definitions, units and coding rules."
+      },
+      {
+        "id": "provenance",
+        "name": "Data provenance",
+        "rule": "Trace derived outputs to inputs and transformation rules."
+      },
+      {
+        "id": "missing",
+        "name": "Missing data review",
+        "rule": "Report missingness by variable and relevant subgroup."
+      }
+    ],
+    "importedGuidance": [],
+    "precedence": "project-boundaries-first"
+  },
+  "template": {
+    "title": "Biomedical Research Agent Instruction",
+    "labels": {
+      "project": "Project Dashboard",
+      "task": "Research Task Builder",
+      "agent": "Agent Configuration",
+      "qa": "Deliverables & QA"
+    },
+    "precedence": "Project permissions take precedence over imported guidance."
+  }
+}

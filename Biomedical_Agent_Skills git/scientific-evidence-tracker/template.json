@@ -1,0 +1,27 @@
+{
+  "claim_id": null,
+  "claim_text": null,
+  "population": null,
+  "comparison": null,
+  "outcome": null,
+  "source_location": null,
+  "analysis_version": null,
+  "figure_panel": null,
+  "support_status": null,
+  "rationale": null,
+  "reviewer_comment_id": null,
+  "response_location": null,
+  "manuscript_change_location": null,
+  "next_action": null,
+  "rewrite_check": {
+    "before": null,
+    "after": null,
+    "before_location": null,
+    "after_location": null,
+    "source_inspected": null,
+    "required_qualifiers": null,
+    "frozen_reference": null,
+    "change_type": null,
+    "verification_status": null
+  }
+}

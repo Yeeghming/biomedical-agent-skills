@@ -1,0 +1,15 @@
+# Biomedical Agent Evaluation Benchmark V0.5.1
+
+All material is synthetic. Status NOT_RUN. Eleven development cases are for calibration and twenty-four distinct holdout cases are for testing. Their references were independently authored against the synthetic facts, without any candidate output. No effectiveness or scores have been measured.
+
+Keep reviewer_only private to graders. Do not attach this ZIP, a case-bank folder, or the reviewer's files to a tested agent. Run prepare_prompt.py locally with the directory containing the extracted skill folders. Example: python prepare_prompt.py holdout SYN-05 C ../Biomedical_Agent_Skills > prompt.txt . Give the target model only the generated prompt in a fresh session with no external tools or evaluation file access.
+
+A uses the common task and case. B adds S13 and its rubric/template. C adds S08 and S11 with explicit post-draft checks. Integrated cases additionally provide the same domain skills to B and C. Treat this as a comparison of configured workflows, not a claim that any individual instruction caused an effect. For C, preserve both draft and verified output if the model supplies them. Evaluate final prose for all three arms under the same rubric. Keep model snapshot, decoding, output budget, system instructions, sources and tool access fixed. If a setting cannot be fixed, record it. Use paired cases, randomize arm order and rerun in independent sessions. Never tune against holdout responses before scoring.
+
+Save each generated prompt and raw response unchanged with case ID, condition, run ID, timestamp and model configuration. Use records.json as the recording template. Blind graders to arm by assigning random response IDs and separating prose from process annotations. Grade with the reference and section goal. Record factual gate violations with evidence and narrative dimensions separately. Have two graders score independently when feasible and resolve disagreements by cited evidence. Report paired case deltas, gate fail/unverified counts, dimension summaries and missing runs. Keep generation failures visible. No claim of clinical or live research performance follows from these cases.
+
+
+Use python record_results.py runs/R1.json R1 SYN-05 A prompt.txt model.json --raw response.txt (model.json needs a model field; save snapshot, decoding, context and budgets). Use --status FAILED or NOT_RUN for unavailable outputs. Next run python blind_responses.py runs blinded private-map.json. Keep the mapping private. Raw text can contain detectable condition clues; record such leakage when present. Score using score_example.json and run python validate_scores.py scores.json private-map.json, then python summarize_results.py scores.json private-map.json. Reports count grader records, list missing/comparison exclusions and preserve separate scientific gates. These programs do not establish factual correctness.
+
+
+For preregistration, verified final-answer excerpts, leakage handling and matched narrative reporting, follow [the V0.5.1 runbook](AGENT_EVALUATION_RUNBOOK.md).

@@ -1,0 +1,27 @@
+{
+  "text_id": null,
+  "manuscript_section": null,
+  "original_claim": null,
+  "source_evidence": null,
+  "detected_writing_issue": null,
+  "issue_category": null,
+  "required_limitation": null,
+  "proposed_revision": null,
+  "revised_claim": null,
+  "evidence_fidelity": null,
+  "claim_calibration": null,
+  "discovery_prominence": null,
+  "narrative_coherence": null,
+  "defensive_redundancy": null,
+  "limitation_preservation": null,
+  "reviewer_alignment": null,
+  "unresolved_issue": null,
+  "final_verification_status": null,
+  "hard_gate_checks": {
+    "facts_and_numbers": null,
+    "design_and_inference": null,
+    "nulls_and_limitations": null,
+    "reviewer_and_work_status": null,
+    "freeze_scope": null
+  }
+}

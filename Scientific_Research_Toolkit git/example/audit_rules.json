@@ -1,0 +1,29 @@
+{
+  "missing_markers": [
+    "NA"
+  ],
+  "fields": {
+    "marker": {
+      "type": "number",
+      "min": 0,
+      "max": 20
+    },
+    "group": {
+      "allowed": [
+        "A",
+        "B"
+      ]
+    },
+    "day_end": {
+      "type": "date"
+    }
+  },
+  "comparisons": [
+    {
+      "left": "day_start",
+      "right": "day_end",
+      "op": "le",
+      "type": "date"
+    }
+  ]
+}

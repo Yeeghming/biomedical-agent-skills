@@ -1,0 +1,23 @@
+{
+  "schema": "biomedical-workbench/agent-feedback",
+  "version": 1,
+  "projectId": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+  "instructionId": "I-1e8d6bc1-d6bb-4984-9378-c5cf667fa781",
+  "projectRevision": 11,
+  "stageId": "S02",
+  "taskId": "T-e8110686-fff5-4107-9b92-04f149ae19f9",
+  "feedbackId": "FB-simulated-conflict",
+  "agentRole": "Biomedical data quality analyst",
+  "model": "User-selected local or hosted model",
+  "status": "partial",
+  "completed": [],
+  "unfinished": [],
+  "deliverables": [],
+  "evidence": [],
+  "tests": [],
+  "verification": [],
+  "blockers": [],
+  "decisions": [],
+  "nextSteps": [],
+  "filesForGPT": []
+}

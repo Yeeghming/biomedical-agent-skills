@@ -1,0 +1,18 @@
+{
+  "task": null,
+  "reference_facts": [],
+  "checks": [
+    {
+      "claim": null,
+      "source_location": null,
+      "source_inspected": null,
+      "category": null,
+      "severity": null,
+      "status": null,
+      "rationale": null
+    }
+  ],
+  "factual_risk_verdict": null,
+  "narrative_verdict": null,
+  "unresolved_issues": []
+}

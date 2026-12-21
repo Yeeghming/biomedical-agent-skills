@@ -1,0 +1,56 @@
+{
+  "rows": 22,
+  "missing": {
+    "subject": 1,
+    "visit": 0,
+    "group": 0,
+    "day_start": 0,
+    "day_end": 0,
+    "marker": 1
+  },
+  "rules": {
+    "field:marker": {
+      "count": 1,
+      "record_numbers": [
+        23
+      ]
+    },
+    "field:group": {
+      "count": 1,
+      "record_numbers": [
+        23
+      ]
+    },
+    "field:day_end": {
+      "count": 1,
+      "record_numbers": [
+        23
+      ]
+    },
+    "comparison:1": {
+      "count": 2,
+      "record_numbers": [
+        22,
+        23
+      ]
+    }
+  },
+  "rule_anomaly_records": [
+    22,
+    23
+  ],
+  "key_columns": [
+    "subject",
+    "visit"
+  ],
+  "missing_key_records": [
+    23
+  ],
+  "duplicate_groups": [
+    [
+      2,
+      22
+    ]
+  ],
+  "duplicate_key_rows": 1
+}

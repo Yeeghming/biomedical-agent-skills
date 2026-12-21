@@ -1,0 +1,17 @@
+{
+  "project_identity": "Synthetic repeated-visit marker project",
+  "research_goal": "Demonstrate data and evidence workflow",
+  "current_stage": "Synthetic revision audit",
+  "confirmed_findings": [
+    "22 CSV records, one missing key and one duplicate observed key group"
+  ],
+  "evidence_locations": [
+    "visits.csv",
+    "../Actual_Outputs/data_audit.json"
+  ],
+  "unfinished_tasks": [
+    "Review duplicate source and date anomalies"
+  ],
+  "authorized_scope": "Synthetic review only",
+  "stop_conditions": "Do not fit a model before data review"
+}

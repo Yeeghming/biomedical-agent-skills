@@ -1,0 +1,1 @@
+Full workflow test is provided in the author review archive at 03_Tests/run_tests.py. Install Pillow, reportlab, PyYAML and pypdf in the active Python environment; run `python 03_Tests/run_tests.py` from the archive root. The test creates and changes only synthetic copies.

@@ -1,0 +1,47 @@
+{
+  "question": null,
+  "search_log": [
+    {
+      "database": null,
+      "exact_query": null,
+      "filters": null,
+      "run_date": null,
+      "hit_count": null,
+      "export_locator": null
+    }
+  ],
+  "extraction": [
+    {
+      "title": null,
+      "authors": null,
+      "year": null,
+      "journal": null,
+      "doi": null,
+      "pmid": null,
+      "evidence_type": null,
+      "source_location": null,
+      "access_level": null,
+      "identity_status": null,
+      "correction_status": null,
+      "design": null,
+      "population": null,
+      "methods": null,
+      "effect": null,
+      "uncertainty": null,
+      "limitations": null,
+      "author_conclusion": null
+    }
+  ],
+  "evidence_matrix": [
+    {
+      "question": null,
+      "citation_id": null,
+      "evidence_locator": null,
+      "applicability": null,
+      "finding": null,
+      "synthesis_inference": null
+    }
+  ],
+  "discrepancies": null,
+  "unresolved_verification": null
+}

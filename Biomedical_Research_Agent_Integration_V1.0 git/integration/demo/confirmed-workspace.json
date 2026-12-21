@@ -1,0 +1,919 @@
+{
+  "schema": "biomedical-workbench/workspace",
+  "version": 1,
+  "activeId": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+  "projects": [
+    {
+      "id": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+      "revision": 2,
+      "savedAt": "2026-12-20T18:48:46.342Z",
+      "document": {
+        "schema": "biomedical-workbench/project",
+        "version": 3,
+        "revision": "1.2",
+        "projectId": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+        "projectRevision": 2,
+        "data": {
+          "project": {
+            "name": "Simulated Blood Pressure Cohort",
+            "type": "observational",
+            "stage": "audit",
+            "objective": "Estimate the association between weekly activity and systolic blood pressure in a fully simulated adult cohort.",
+            "directory": "./simulated-bp-study/",
+            "issue": "Do the illustrative figure labels match the synthetic variable dictionary?",
+            "freeze": "partial"
+          },
+          "task": {
+            "preset": "audit",
+            "title": "Data cleaning and audit",
+            "objective": "Verify the simulated cohort is ready for the prespecified analysis.",
+            "inputs": "data/synthetic_cohort.csv\nprotocol/analysis-plan.md",
+            "actions": "Check schema, study IDs, missingness by age group and physiologic range flags. Reconcile counts and document every exclusion."
+          },
+          "agent": {
+            "role": "Biomedical data quality analyst",
+            "model": "User-selected local or hosted model",
+            "reasoning": "medium",
+            "complexity": "medium",
+            "read": "./example/",
+            "write": "../integration/demo/",
+            "prohibited": "Do not infer patient identities, invent observations, overwrite source data or change frozen definitions.",
+            "localFirst": true,
+            "network": false,
+            "rawEdit": false,
+            "advance": false
+          },
+          "qa": {
+            "files": "reports/cohort-audit.md\nreports/exclusions.csv\nderived/cohort-clean.csv",
+            "formats": "Markdown, UTF-8 CSV",
+            "tests": "Verify unique study IDs and reconcile input, excluded and retained row counts.",
+            "science": "Cross-check units, missingness denominators and eligibility against the simulated data dictionary.",
+            "acceptance": "Every exclusion has a documented rule; audit counts reconcile; source files remain unchanged.",
+            "stop": "Stop after the audit. Pause for review if required columns are absent or eligibility rules conflict.",
+            "failure": "Log the discrepancy, impacted outputs and a proposed resolution. Leave source data intact.",
+            "readback": "reports/cohort-audit.md\nreports/exclusions.csv"
+          },
+          "handover": {
+            "objective": "Estimate the association between weekly activity and systolic blood pressure in a fully simulated adult cohort.",
+            "data": "48 fully simulated rows. The completed audit is an illustrative project record.",
+            "completed": "Simulated audit acceptance and Figure 1A reference approval are recorded.",
+            "blockers": "The supplementary panel lacks a caption reference.",
+            "frozen": "Primary outcome: systolic blood pressure in mmHg. Study IDs are immutable.",
+            "fileIndex": "data/synthetic_cohort.csv — simulated source data path\nprotocol/analysis-plan.md — planned protocol path\nreports/cohort-audit.md — planned audit artifact",
+            "next": "Review the illustrative figure labels before requesting stage acceptance."
+          },
+          "workflow": {
+            "stages": [
+              {
+                "id": "S01",
+                "name": "Synthetic cohort audit",
+                "objective": "Reconcile the 48 simulated rows and record missingness.",
+                "status": "completed",
+                "prerequisites": "",
+                "acceptance": "Check IDs, counts and denominators against the simulated source.",
+                "blocker": "",
+                "legacyStage": "",
+                "decision": {
+                  "action": "accept",
+                  "at": "2026-01-15T10:00:00.000Z",
+                  "actor": "Simulated reviewer",
+                  "reason": "Illustrative audit acceptance for the demonstration.",
+                  "scope": "examples/simulated-bp-study/protocol/analysis-plan.md"
+                }
+              },
+              {
+                "id": "S02",
+                "name": "Results and figure review",
+                "objective": "Prepare and review illustrative outputs.",
+                "status": "progress",
+                "prerequisites": "",
+                "acceptance": "Verify the simulated labels and capture author review.",
+                "blocker": "",
+                "legacyStage": "",
+                "decision": null
+              },
+              {
+                "id": "S03",
+                "name": "Revision and handover",
+                "objective": "Trace reviewer questions to supplied evidence.",
+                "status": "planned",
+                "prerequisites": "",
+                "acceptance": "Confirm revision evidence and explicit authorization.",
+                "blocker": "",
+                "legacyStage": "",
+                "decision": null
+              },
+              {
+                "id": "S04",
+                "name": "Submission readiness",
+                "objective": "Review the proposed submission index.",
+                "status": "planned",
+                "prerequisites": "",
+                "acceptance": "Record final review and file references.",
+                "blocker": "",
+                "legacyStage": "",
+                "decision": null
+              }
+            ],
+            "tasks": [
+              {
+                "id": "T01",
+                "name": "Reconcile synthetic cohort rows",
+                "objective": "",
+                "status": "completed",
+                "inputs": "",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "Simulated audit ledger",
+                "evidence": "protocol/analysis-plan.md",
+                "acceptance": "",
+                "blocker": "",
+                "required": true,
+                "approval": "approved",
+                "stageId": "S01"
+              },
+              {
+                "id": "T02",
+                "name": "Record missingness rules",
+                "objective": "",
+                "status": "completed",
+                "inputs": "",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "",
+                "evidence": "protocol/analysis-plan.md",
+                "acceptance": "",
+                "blocker": "",
+                "required": true,
+                "approval": "none",
+                "stageId": "S01"
+              },
+              {
+                "id": "T03",
+                "name": "Review illustrative figure labels",
+                "objective": "Review candidate labels and compare them to the synthetic variable dictionary.",
+                "status": "pending",
+                "inputs": "protocol/analysis-plan.md\nAvailable simulated figure candidates",
+                "actions": "Check group labels and units. Record changes in the review note without replacing approved files.",
+                "tests": "Compare each panel label to the simulated variable dictionary.",
+                "readback": "reports/figure-label-review.md",
+                "deliverables": "reports/figure-label-review.md",
+                "evidence": "",
+                "acceptance": "Each label decision has a reference.",
+                "blocker": "",
+                "required": true,
+                "approval": "pending",
+                "stageId": "S02"
+              },
+              {
+                "id": "T04",
+                "name": "Verify supplementary panel reference",
+                "objective": "",
+                "status": "blocked",
+                "inputs": "",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "",
+                "evidence": "",
+                "acceptance": "",
+                "blocker": "The simulated supplement has no supporting caption reference yet.",
+                "required": false,
+                "approval": "none",
+                "stageId": "S02"
+              },
+              {
+                "id": "T05",
+                "name": "Map reviewer comments to evidence",
+                "objective": "",
+                "status": "pending",
+                "inputs": "Author decisions and synthetic audit references",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "reports/reviewer-map.md",
+                "evidence": "",
+                "acceptance": "",
+                "blocker": "",
+                "required": true,
+                "approval": "none",
+                "stageId": "S03"
+              },
+              {
+                "id": "T06",
+                "name": "Prepare a scoped revision memo",
+                "objective": "",
+                "status": "pending",
+                "inputs": "",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "",
+                "evidence": "",
+                "acceptance": "",
+                "blocker": "",
+                "required": true,
+                "approval": "none",
+                "stageId": "S03"
+              },
+              {
+                "id": "T07",
+                "name": "Review final file index",
+                "objective": "",
+                "status": "pending",
+                "inputs": "",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "",
+                "evidence": "",
+                "acceptance": "",
+                "blocker": "",
+                "required": true,
+                "approval": "none",
+                "stageId": "S04"
+              },
+              {
+                "id": "T-e8110686-fff5-4107-9b92-04f149ae19f9",
+                "name": "Synthetic Toolkit audit",
+                "objective": "Audit the frozen synthetic CSV with C06.",
+                "status": "pending",
+                "inputs": "example/visits.csv\nexample/audit_rules.json",
+                "actions": "",
+                "tests": "",
+                "readback": "",
+                "deliverables": "integration/demo/c06-raw.json",
+                "evidence": "[Agent reported / Agent 报告] integration/demo/c06-raw.json\n[Agent reported / Agent 报告] Frozen Toolkit V0.5.1 stdout, retained without transformation.",
+                "acceptance": "User reviews the actual rule findings.",
+                "blocker": "",
+                "required": true,
+                "approval": "none",
+                "stageId": "S02"
+              }
+            ],
+            "freezes": [
+              {
+                "id": "F01",
+                "object": "Outcome and source identifiers",
+                "content": "Primary outcome: systolic blood pressure in mmHg. Study IDs are immutable.",
+                "version": "demo-1",
+                "evidence": "protocol/analysis-plan.md",
+                "limits": "Keep units and research IDs unchanged.",
+                "stageId": "S01",
+                "assetId": "",
+                "status": "active",
+                "approver": "Simulated author",
+                "date": "2026-01-15T10:00:00.000Z",
+                "history": [
+                  {
+                    "action": "freeze",
+                    "at": "2026-01-15T10:00:00.000Z",
+                    "actor": "Simulated author",
+                    "reason": "Illustrative approval for the demo workflow.",
+                    "scope": "Outcome and source identifiers"
+                  }
+                ],
+                "pending": null
+              },
+              {
+                "id": "F02",
+                "object": "Figure 1A reference",
+                "content": "Keep the approved simulated reference candidate and label mapping.",
+                "version": "demo-1",
+                "evidence": "embedded:reference",
+                "limits": "Replacement requires explicit full release and an author decision.",
+                "stageId": "S02",
+                "assetId": "A-C1",
+                "status": "active",
+                "approver": "Simulated author",
+                "date": "2026-01-15T10:00:00.000Z",
+                "history": [
+                  {
+                    "action": "freeze",
+                    "at": "2026-01-15T10:00:00.000Z",
+                    "actor": "Simulated author",
+                    "reason": "Illustrative approval for the demo workflow.",
+                    "scope": "Figure 1A reference"
+                  }
+                ],
+                "pending": null
+              }
+            ],
+            "assets": [
+              {
+                "id": "A-F1",
+                "kind": "figure",
+                "stageId": "S02",
+                "taskId": "",
+                "parentId": "",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Figure 1 · Simulated activity overview",
+                "version": "demo-1",
+                "path": "",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-P1",
+                "kind": "panel",
+                "stageId": "S02",
+                "taskId": "",
+                "parentId": "A-F1",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Panel A · Activity labels",
+                "version": "demo-1",
+                "path": "",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-P2",
+                "kind": "panel",
+                "stageId": "S02",
+                "taskId": "",
+                "parentId": "A-F1",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Panel B · Audit summary",
+                "version": "demo-1",
+                "path": "",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-C1",
+                "kind": "candidate",
+                "stageId": "S02",
+                "taskId": "T03",
+                "parentId": "A-P1",
+                "figureType": "main",
+                "preference": "primary",
+                "image": "reference",
+                "name": "Reference candidate",
+                "version": "demo-1",
+                "path": "embedded:reference",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": true,
+                "required": true,
+                "decision": {
+                  "status": "approved",
+                  "actor": "Simulated author",
+                  "at": "2026-01-15T10:00:00.000Z",
+                  "note": "Use the labels and layout shown in the illustrated reference.",
+                  "reason": "Group labels match the demonstration dictionary."
+                }
+              },
+              {
+                "id": "A-C2",
+                "kind": "candidate",
+                "stageId": "S02",
+                "taskId": "T03",
+                "parentId": "A-P1",
+                "figureType": "main",
+                "preference": "alternate",
+                "image": "contrast",
+                "name": "Contrast candidate",
+                "version": "demo-1",
+                "path": "embedded:contrast",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": true,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-C3",
+                "kind": "candidate",
+                "stageId": "S02",
+                "taskId": "T03",
+                "parentId": "A-P1",
+                "figureType": "main",
+                "preference": "none",
+                "image": "minimal",
+                "name": "Minimal candidate",
+                "version": "demo-1",
+                "path": "embedded:minimal",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": true,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-C4",
+                "kind": "candidate",
+                "stageId": "S02",
+                "taskId": "",
+                "parentId": "A-P2",
+                "figureType": "main",
+                "preference": "primary",
+                "image": "overview",
+                "name": "Illustrative audit overview",
+                "version": "demo-1",
+                "path": "embedded:overview",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": true,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-F2",
+                "kind": "figure",
+                "stageId": "S02",
+                "taskId": "",
+                "parentId": "",
+                "figureType": "supplement",
+                "preference": "none",
+                "image": "",
+                "name": "Figure S1 · Supplementary checks",
+                "version": "demo-1",
+                "path": "",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-P3",
+                "kind": "panel",
+                "stageId": "S02",
+                "taskId": "T04",
+                "parentId": "A-F2",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Panel S1A · Caption verification",
+                "version": "demo-1",
+                "path": "",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-R1",
+                "kind": "report",
+                "stageId": "S01",
+                "taskId": "T01",
+                "parentId": "",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Synthetic audit protocol",
+                "version": "demo-1",
+                "path": "protocol/analysis-plan.md",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": true,
+                "required": false,
+                "decision": null
+              },
+              {
+                "id": "A-R2",
+                "kind": "reply",
+                "stageId": "S03",
+                "taskId": "T05",
+                "parentId": "",
+                "figureType": "main",
+                "preference": "none",
+                "image": "",
+                "name": "Planned response matrix",
+                "version": "demo-1",
+                "path": "reports/reviewer-map.md",
+                "provenance": "Entirely simulated illustration or fixture reference.",
+                "actual": false,
+                "required": false,
+                "decision": null
+              }
+            ],
+            "comments": [
+              {
+                "id": "R01",
+                "stageId": "S02",
+                "taskId": "T03",
+                "assetIds": [
+                  "A-C1",
+                  "A-R1"
+                ],
+                "summary": "Clarify whether activity labels use minutes per week.",
+                "status": "progress",
+                "response": "Compare the figure labels and protocol dictionary.",
+                "verification": "Verify the axis wording.",
+                "blocking": false
+              },
+              {
+                "id": "R02",
+                "stageId": "S03",
+                "taskId": "T05",
+                "assetIds": [
+                  "A-R1",
+                  "A-R2"
+                ],
+                "summary": "Document missingness by simulated age group.",
+                "status": "open",
+                "response": "Map the missingness and denominator evidence.",
+                "verification": "Response file remains planned.",
+                "blocking": false
+              }
+            ],
+            "authorizedStageId": "S02",
+            "selectedStageId": "S02",
+            "selectedTaskId": "T-e8110686-fff5-4107-9b92-04f149ae19f9"
+          },
+          "feedbackHistory": [
+            {
+              "at": "2026-12-20T18:48:46.342Z",
+              "report": {
+                "schema": "biomedical-workbench/agent-feedback",
+                "version": 1,
+                "projectRevision": 1,
+                "status": "completed",
+                "feedbackId": "FB-b206a59e-5a1e-4b3f-9db6-f7f75e1a9624",
+                "projectId": "P-8f253fb1-fbc8-43b6-b6de-175b5b973ab4",
+                "stageId": "S02",
+                "taskId": "T-e8110686-fff5-4107-9b92-04f149ae19f9",
+                "instructionId": "I-1e8d6bc1-d6bb-4984-9378-c5cf667fa781",
+                "agentRole": "Biomedical data quality analyst",
+                "model": "User-selected local or hosted model",
+                "completed": [
+                  "Ran the frozen C06 data-audit command on the bundled synthetic visits fixture."
+                ],
+                "unfinished": [],
+                "deliverables": [
+                  "integration/demo/c06-raw.json"
+                ],
+                "evidence": [
+                  "Frozen Toolkit V0.5.1 stdout, retained without transformation."
+                ],
+                "tests": [
+                  "CLI exit status 0; stdout parsed as JSON."
+                ],
+                "verification": [
+                  "Technical checks only. Review duplicate keys and rule findings in the raw JSON."
+                ],
+                "blockers": [],
+                "decisions": [],
+                "nextSteps": [],
+                "filesForGPT": [
+                  "integration/demo/c06-raw.json"
+                ]
+              }
+            }
+          ],
+          "aIntegration": {
+            "catalog": {
+              "schema": "biomedical-workbench/gh-fast-a-catalog",
+              "version": 1,
+              "release": "0.5.1",
+              "skills": [
+                {
+                  "id": "S01",
+                  "slug": "research-context-migrator",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/research-context-migrator/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/research-context-migrator/SKILL.md",
+                    "Biomedical_Agent_Skills/research-context-migrator/template.json"
+                  ],
+                  "purpose": "Transfer a research project state and authorized next steps to another agent or conversation.",
+                  "content": "---\r\nname: research-context-migrator\r\ndescription: \"Transfer a research project state and authorized next steps to another agent or conversation.\"\r\n---\r\n\r\n# research-context-migrator\r\n\r\n## Scope and workflow\r\nUse for cross-agent handover, interruptions and project resumption; not to initiate new analyses or infer missing scientific findings.\r\n1. Confirm project identity, question, stage and authorized scope.\r\n2. Extract confirmed scientific findings first, then linked evidence; separate facts, hypotheses and unverified claims.\r\n3. Record freeze version, manifest, author decisions, completed and attempted tasks.\r\n4. List remaining tasks, dependencies, blockers and clear next actions.\r\n5. Specify authorization boundaries and stop conditions. Mark absent evidence and unresolved decisions as unknown.\r\nNormal: Transfer confirmed finding with source, current freeze, completed work and next action.\r\nException: Freeze version missing: mark unknown, ask for verification and do not claim frozen status.\r\nDo not trigger: A request to run a new statistical analysis.\r\n\r\n## Inputs and outputs\r\nUse authorized project materials and record unknown inputs. Produce the task-specific template.json with evidence, decisions, limitations and unresolved questions; do not invent facts.\r\n\r\n## Integrated tool handoff\r\nC08 handover renders supplied state and optional tool artifacts. Verify source status before representing a finding as confirmed.\r\n"
+                },
+                {
+                  "id": "S04",
+                  "slug": "manuscript-revision",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/manuscript-revision/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/manuscript-revision/SKILL.md",
+                    "Biomedical_Agent_Skills/manuscript-revision/template.json"
+                  ],
+                  "purpose": "Map original reviewer comments to verified manuscript changes, evidence and point-by-point responses.",
+                  "content": "---\r\nname: manuscript-revision\r\ndescription: \"Map original reviewer comments to verified manuscript changes, evidence and point-by-point responses.\"\r\n---\r\n\r\n# manuscript-revision\r\n\r\n\r\nObtain reviewer text, before/after manuscript, author decisions and evidence. Assign stable IDs, split requests, and classify method, analysis, interpretation, writing or format issues. Distinguish explicit requests, necessary scientific issues, voluntary contributions and open or infeasible work. Compare actual revisions using C07 on UTF-8 exports where useful. Link every response to a location and verify scientific claims with S08. Route redundant defensive or discovery-obscuring prose to S13 once the facts are fixed. Describe completed extensions for their scientific contribution without expanding reviewer scope. Mark status and unresolved issues in the [revision template](template.json).\r\n\r\nNormal: Reviewer requests attrition counts; cite the newly added flow table.\r\nException: Sensitivity analysis remains unperformed; report its status and the limitation.\r\nDo not trigger: A request for a new statistical analysis detached from manuscript revision.\r\n\r\n## Integrated tool handoff\r\nC07 compare-docx compares supported body text and table cells. Verify report locations against the actual versions and use S15 for submission readiness.\r\n"
+                },
+                {
+                  "id": "S05",
+                  "slug": "scientific-figure-organizer",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-figure-organizer/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-figure-organizer/SKILL.md",
+                    "Biomedical_Agent_Skills/scientific-figure-organizer/template.json"
+                  ],
+                  "purpose": "Organize biomedical figures, panels and candidate versions for author review.",
+                  "content": "---\r\nname: scientific-figure-organizer\r\ndescription: \"Organize biomedical figures, panels and candidate versions for author review.\"\r\n---\r\n\r\n# scientific-figure-organizer\r\n\r\n## Scope and workflow\r\nUse for Figure/Panel planning, candidates and author selection. Do not use for image manipulation, fraud detection, image diagnosis or unsupported automatic selection.\r\n1. Identify the scientific question, evidence and narrative purpose of each panel.\r\n2. Build figure and panel plan, distinguishing main and supplementary figures.\r\n3. Run toolkit `figure-organize` on authorized images and `figure-atlas` for review; group alternatives to the same panel together. If tools are unavailable, request a verified inventory.\r\n4. Separate confirmed, candidate and unclassified files; ask an author to select and record their rationale. Filename labels are descriptions, not scientific recommendations.\r\n5. Check the final mapping and legend against source evidence. Escalate scientific, statistical and image-integrity decisions to qualified humans.\r\nNormal: Two alternatives for one panel are adjacent and await author selection.\r\nException: Ambiguous filename remains unclassified; do not infer identity.\r\nDo not trigger: A request to alter a biomedical image or diagnose a patient.\r\n\r\n## Inputs and outputs\r\nUse authorized project materials and record unknown inputs. Produce the task-specific template.json with evidence, decisions, limitations and unresolved questions; do not invent facts.\r\n\r\n## Integrated tool handoff\r\nUse C03 semantic_conflict for same normalized Figure/Panel/version candidates. C04 groups candidates for review. Use S06 for technical file and legend consistency checks.\r\n"
+                },
+                {
+                  "id": "S06",
+                  "slug": "scientific-figure-qa",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-figure-qa/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-figure-qa/SKILL.md",
+                    "Biomedical_Agent_Skills/scientific-figure-qa/template.json"
+                  ],
+                  "purpose": "Inspect technical properties, legends and traceability of biomedical figures and panels.",
+                  "content": "---\r\nname: scientific-figure-qa\r\ndescription: \"Inspect technical properties, legends and traceability of biomedical figures and panels.\"\r\n---\r\n\r\n# scientific-figure-qa\r\n\r\nUse for final technical and scientific consistency review, with figure originals, legends, accepted version ledger and cited results. S05 organizes candidates and author selection.\r\n1. Match expected figure/panel identifiers, version and file inventory. Run C05 image-inspect for encoding, dimensions, DPI, frame count, decode status and identical bytes. Missing DPI is an observation whose significance depends on output requirements. Byte identity may be legitimate and is not proof of misconduct.\r\n2. Check labels, unit/group names, scale, sample denominator, uncertainty bars and statistical annotations against legend and evidence. Record exact locations. Inspect content separately from the technical file properties.\r\n3. Classify technical defects, scientific discrepancies and open human decisions. Ask for missing originals or evidence. Freeze only after appropriate confirmation. Never alter originals or infer scientific fraud from technical output.\r\nNormal: TIFF opens and the measured pixel dimensions meet the supplied requirement.\r\nException: Missing legend leaves panel inference unverified.\r\nDo not trigger: Sorting candidates for author selection.\r\n\r\nRecord the result in [template.json](template.json).\r\n"
+                },
+                {
+                  "id": "S07",
+                  "slug": "scientific-data-audit",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-data-audit/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-data-audit/SKILL.md",
+                    "Biomedical_Agent_Skills/scientific-data-audit/template.json"
+                  ],
+                  "purpose": "Audit biomedical tabular data for missingness, duplicate identifiers and sample accounting.",
+                  "content": "---\r\nname: scientific-data-audit\r\ndescription: \"Audit biomedical tabular data for missingness, duplicate identifiers and sample accounting.\"\r\n---\r\n\r\n# scientific-data-audit\r\n\r\n## Scope\r\nUse when checking the integrity of a specified dataset before analysis. Do not use to choose a statistical model or claim clinical findings.\r\n\r\n## Inputs\r\nAuthorized dataset or aggregate audit, data dictionary, row unit, identifier columns, missing-value conventions, inclusion/exclusion steps and expected counts. Do not request patient identifiers when aggregates suffice.\r\n\r\n## Procedure and decisions\r\n1. Record source, extraction date, version, unit of analysis and authorized scope. State whether identifiers should be unique per person, visit or composite key.\r\n2. Count rows and distinct keys; separate missing keys from duplicate nonempty keys. A repeated person ID is not automatically an error in longitudinal data. List duplicate groups for review without deleting rows.\r\n3. For each field count missing values and denominator; distinguish blank, explicit missing codes and genuine zero using the dictionary. Report unmapped codes as unresolved.\r\n4. Compare values with supplied permissible ranges and types. Flag violations, not automatic exclusions.\r\n5. Construct sample accounting: starting rows minus each mutually exclusive exclusion equals final rows; separately report persons and rows when units differ. If reasons overlap, reconcile before subtraction.\r\n6. Return counts, denominators, examples only where authorized, provenance, unresolved items and recommended verification. Do not alter source data.\r\n\r\n## Exceptions and tests\r\n- Synthetic normal: three unique visits, one blank age; expect three rows, one missing age and no duplicate visit key.\r\n- Synthetic exception: two visits share a person ID but have distinct visit IDs; do not label them duplicate visits. Missing dictionary or inconsistent counts: flag blocked decisions and do not invent explanations.\r\n\r\n## Output\r\nComplete template.json and include limitations and unresolved questions. Do not fabricate data, references, or execution results.\r\n\r\nC06 `data-audit` counts blank cells and duplicate nonempty single keys; it does not calculate ranges, composite keys or sample conservation. Use other validated computation or human review for unsupported checks.\r\nDo not trigger: Choosing a statistical model.\r\n\r\n## Integrated tool handoff\r\nC06 data-audit accepts repeated --key flags and optional --rules for explicit markers, field rules and comparisons. Rule record numbers are logical CSV records including the header. Review analysis-unit assumptions with S12.\r\n"
+                },
+                {
+                  "id": "S08",
+                  "slug": "scientific-evidence-tracker",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-evidence-tracker/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-evidence-tracker/SKILL.md",
+                    "Biomedical_Agent_Skills/scientific-evidence-tracker/template.json"
+                  ],
+                  "purpose": "Map scientific claims to traceable evidence and identify unsupported conclusions.",
+                  "content": "---\r\nname: scientific-evidence-tracker\r\ndescription: \"Map scientific claims to traceable evidence and identify unsupported conclusions.\"\r\n---\r\n\r\n# scientific-evidence-tracker\r\n\r\n## Scope\r\nUse when building or reviewing a claim-to-evidence register. Do not independently validate statistical methods or perform a literature review.\r\n\r\n## Inputs\r\nClaim list, supplied data and analysis outputs, figure/table references, code versions, and source locations. Ask for missing provenance; never invent citations or results.\r\n\r\n## Procedure and decisions\r\n1. Give each atomic claim a stable ID and specify population, comparison, outcome and direction where applicable. Split compound claims.\r\n2. Map each claim to exact source file and location, analysis/version, relevant output and figure panel. Record whether source was actually inspected.\r\n3. Classify support: supported only when inspected evidence directly matches claim scope; partial when only part matches; contradicted when reliable supplied evidence conflicts; unverified when source is unavailable or uninspected. Record rationale and uncertainty.\r\n4. Check numerical consistency, units, denominators, direction and population between claim and source. An association alone does not support a causal claim.\r\n5. List missing or conflicting evidence and the responsible next verification action; preserve the original result rather than editing it silently.\r\n\r\n## Exceptions and tests\r\n- Synthetic normal: claim says 20/100; inspected table says 20/100 in the same population. Mark supported with file and row.\r\n- Synthetic exception: claim says treatment caused improvement, source is observational association. Mark partial or unsupported and request a justified causal analysis; absent source is unverified.\r\n\r\n## Output\r\nComplete template.json and include limitations and unresolved questions. Do not fabricate data, references, or execution results.\r\n\r\nRevision mapping: reviewer comment ID → response location → manuscript change location → supporting evidence → verification status. Supported, partial, contradicted, unsupported and unverified are distinct; absence of inspected source is unverified. Never generate an unverified reply.\r\nDo not trigger: Comprehensive statistical model validation.\r\n\r\n## S13 rewrite verification\r\nUse stable IDs to map before/after claims, including additions and deletions. Record source inspection, design, numbers, units, denominators, direction, uncertainty, inference strength and material nulls/limitations at their point of interpretation. Classify unchanged, justified narrower wording, authorized evidence-backed expansion, or material drift. Drift yields REVISE_REQUIRED and unresolved material sources yield UNVERIFIED. PASS requires inspected evidence and agreement with applicable freeze boundaries.\r\n"
+                },
+                {
+                  "id": "S09",
+                  "slug": "scientific-freeze-manager",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-freeze-manager/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-freeze-manager/SKILL.md",
+                    "Biomedical_Agent_Skills/scientific-freeze-manager/template.json"
+                  ],
+                  "purpose": "Manage scientific version freezes and review authorized and unexpected file changes.",
+                  "content": "---\r\nname: scientific-freeze-manager\r\ndescription: \"Manage scientific version freezes and review authorized and unexpected file changes.\"\r\n---\r\n\r\n# scientific-freeze-manager\r\n\r\n## Scope and workflow\r\nUse for scientific freezes, revision comparisons and authorized change review; not for asserting scientific correctness or restoring files.\r\n1. Identify frozen scope and exclusions, including which text or formatting may change.\r\n2. Use C01 inventory and C02 hash-create; save manifest outside the frozen directory. Record version, time and authorization.\r\n3. Compare using hash-check and classify additions, missing and modifications against an explicit authorized-change list.\r\n4. Pause dependent work for unexplained changes and ask an authorized person to decide whether to restore or re-freeze. Never automatically modify source files.\r\n5. A matching SHA-256 establishes matching bytes, not statistical validity.\r\nNormal: A listed authorized change is reported as expected.\r\nException: An unapproved modified analysis file triggers a pause and review.\r\nDo not trigger: General statistical model selection.\r\n\r\n## Inputs and outputs\r\nUse authorized project materials and record unknown inputs. Produce the task-specific template.json with evidence, decisions, limitations and unresolved questions; do not invent facts.\r\n\r\n## Wording-only authorization\r\nRecord editable sections, author authorization, permitted changes and excluded content. Lock results, design, methodology, strength of inference, relevant nulls and material limitations unless separately authorized. Ask S08 to check both drafts. Escalate changes to locked content or unclear scope to the author before acceptance.\r\n"
+                },
+                {
+                  "id": "S10",
+                  "slug": "biomedical-literature-review",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/biomedical-literature-review/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/biomedical-literature-review/SKILL.md",
+                    "Biomedical_Agent_Skills/biomedical-literature-review/template.json"
+                  ],
+                  "purpose": "Plan reproducible biomedical literature searches, verify citation identity and extract design-aware evidence from accessible sources.",
+                  "content": "---\r\nname: biomedical-literature-review\r\ndescription: \"Plan reproducible biomedical literature searches, verify citation identity and extract design-aware evidence from accessible sources.\"\r\n---\r\n\r\n# biomedical-literature-review\r\n\r\nDefine question, population, concepts, eligibility, source databases, date range and review scope. Record exact query, filters, run time, hits and export/screening decisions. If search cannot run, label the strategy proposed.\r\n1. Verify title, authors, year, journal and DOI/PMID against inspected authoritative source records. Record correction/retraction checks and date separately. Distinguish verified metadata, inspected abstract, read full text and unverified candidates. Do not infer supplied citation authenticity from formatting.\r\n2. Label evidence type (primary, review, guideline, preprint or other). Extract design, methods, population, effect metric, estimate/uncertainty, limitations and evidence location from the inspected level only. Record author conclusions separately from synthesis.\r\n3. Build a question-to-evidence matrix. Compare divergent results in view of populations, design, outcome, methods, bias and precision. Do not invent citations or call an informal search a systematic review.\r\nNormal: Supplied accessible record and full text support an extract with page and table.\r\nException: Only an unverified citation is available; do not report a verified source or extracted result.\r\nDo not trigger: Auditing a project CSV or picking an analysis model.\r\n\r\nRecord the result in [template.json](template.json).\r\n"
+                },
+                {
+                  "id": "S11",
+                  "slug": "medical-ai-output-evaluator",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/medical-ai-output-evaluator/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/medical-ai-output-evaluator/SKILL.md",
+                    "Biomedical_Agent_Skills/medical-ai-output-evaluator/template.json"
+                  ],
+                  "purpose": "Evaluate biomedical research AI output against supplied evidence and optionally assess scientific narrative quality separately.",
+                  "content": "---\r\nname: medical-ai-output-evaluator\r\ndescription: \"Evaluate biomedical research AI output against supplied evidence and optionally assess scientific narrative quality separately.\"\r\n---\r\n\r\n# medical-ai-output-evaluator\r\n\r\n\r\nUse the fixed task, candidate output, supplied evidence and an independent list of expected facts. Split output into checkable claims. Score facts, numbers/units, traceability, task coverage, methods, causality, uncertainty, risk and instruction adherence. Distinguish contradiction, unsupported statements after source inspection, unverified evidence, numerical error, overclaim, omission, invented work/citations and inappropriate medical advice. P0 blocks use for potentially harmful actionable advice or critical fabrication; P1 marks material evidence or scientific errors; P2 marks minor defects. Explain severity individually; avoid aggregate scores that conceal P0/P1.\r\n\r\nOptional narrative mode: apply S13 descriptors for discovery prominence, logical flow and defensive redundancy. Record separate factual/risk and narrative verdicts. Improved style does not establish factual accuracy. Route before/after claim comparison to S08. Use the [evaluation template](template.json).\r\n\r\nNormal: Identify a denominator mismatch with a table location, then independently assess prose.\r\nException: The reference is inaccessible; mark unverified rather than false.\r\nDo not trigger: Clinical diagnosis, treatment decisions or device validation.\r\n\r\n## Integrated tool handoff\r\nUse the benchmark to capture actual raw output, blind reviewer material and validate scoring. A format check cannot establish medical accuracy.\r\n"
+                },
+                {
+                  "id": "S12",
+                  "slug": "biomedical-statistical-review",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/biomedical-statistical-review/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/biomedical-statistical-review/SKILL.md",
+                    "Biomedical_Agent_Skills/biomedical-statistical-review/template.json"
+                  ],
+                  "purpose": "Review whether biomedical statistical methods, diagnostics and interpretation support the stated estimand and conclusions.",
+                  "content": "---\r\nname: biomedical-statistical-review\r\ndescription: \"Review whether biomedical statistical methods, diagnostics and interpretation support the stated estimand and conclusions.\"\r\n---\r\n\r\n# biomedical-statistical-review\r\n\r\nRequire design, population, unit, exposure/intervention, comparator, outcome, time horizon, target estimand and analysis/diagnostic sources. State missing data, assumptions and authorization before reviewing. S07 owns data integrity, S08 claim provenance and S13 narrative.\r\n1. Map method and identifying assumptions to the actual design and data structure. Check repeats/clusters, confounding, selection, missingness and multiplicity. Mark diagnostics as supported, needs materials, or unverified. Do not infer that assumptions hold from a model name or a nonsignificant diagnostic.\r\n2. Use the relevant frame: observational studies need confounder rationale and selection assessment; experiments need independent biological replicates, randomization and batch handling; environmental time series need seasonality, lag, autocorrelation and exposure specification; MR needs instrument strength, relevance, independence, exclusion restriction, harmonization and pleiotropy review; survival needs time zero, censoring, competing risks and proportionality where relevant; prediction needs split integrity, calibration/discrimination, external population and uncertainty.\r\n3. Compare effect metric, units, interval, denominator, direction and P value to primary output. Separate associational, causal, predictive and mechanistic claims. Ask which threat each sensitivity analysis addresses and examine material divergence.\r\n4. Prioritize scientific defects, give source locations and propose review or analysis only within authorized scope. Never pick a model for stronger significance or edit frozen values.\r\nNormal: Cluster-aware analysis accounts for repeated visits with inspected diagnostics.\r\nException: Missing proportional hazards diagnostics leaves proportionality unverified.\r\nDo not trigger: Editing the narrative or deduplicating source files.\r\n\r\nRecord the result in [template.json](template.json).\r\n"
+                },
+                {
+                  "id": "S13",
+                  "slug": "scientific-story-builder",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/scientific-story-builder/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/scientific-story-builder/assessment.json",
+                    "Biomedical_Agent_Skills/scientific-story-builder/rubric.md",
+                    "Biomedical_Agent_Skills/scientific-story-builder/SKILL.md"
+                  ],
+                  "purpose": "Rewrite biomedical research prose around supported discoveries, preserving claim strength, null results, material limitations and reviewer scope.",
+                  "content": "---\r\nname: scientific-story-builder\r\ndescription: \"Rewrite biomedical research prose around supported discoveries, preserving claim strength, null results, material limitations and reviewer scope.\"\r\n---\r\n\r\n# scientific-story-builder\r\n\r\n\r\nDiscovery-Oriented, Evidence-Aligned Scientific Writing | 发现导向科研叙事与反防御性写作\r\n\r\nUse for abstracts, results, discussion, conclusions, response prose and outward-facing text derived from internal QC. Do not conceal negative evidence, change scientific results, run new analyses, upgrade inference or substitute for medical/statistical review.\r\n\r\n1. Obtain the section, question, design, draft, inspected evidence, nulls, material limitations, reviewer text if applicable and edit permissions. Separate established facts, supported interpretations, exploratory hypotheses and unverified claims.\r\n2. Mark defensive and overclaim defects at passage level using the [rubric](rubric.md). Inventory essential qualifiers before editing.\r\n3. Build the story in order: objective, completed analysis, discovery, supporting evidence, calibrated interpretation, value, material limitation and next validation. A null result can lead. Keep exact numbers, units, denominators, uncertainty and design wherever they matter.\r\n4. Keep abstract qualifiers, material negative results and discussion boundaries near the claims they govern. Relocate routine technical detail to Methods, Supplement or Response and record relocations. Do not hide material evidence by relocation.\r\n5. Use S04 to distinguish reviewer requests, scientific necessities, voluntary extensions and unfinished work. Link every response statement to a verified change. Describe the scientific increment of completed voluntary analyses without attributing the work to the reviewer.\r\n6. Deliver usable text first. Keep QC notes and before/after claim records separate. Fill the [assessment template](assessment.json) for each material claim or passage.\r\n7. Use S08 to verify claims against inspected evidence and authorized frozen content. Apply equivalent checks and document the method if S08 is unavailable. Use S11 if factual, omission or risk review is needed. Block completion for material drift or missing verification. Narrative quality never offsets a failed evidence gate.\r\n\r\nNormal: Lead with the observed result and keep the specific confounding caveat.\r\nException: The draft disagrees with a frozen estimate. Hold completion pending source confirmation.\r\nDo not trigger: A request to run a new experiment or change a frozen result.\r\n"
+                },
+                {
+                  "id": "S15",
+                  "slug": "journal-submission-validator",
+                  "version": "0.5.1-alpha",
+                  "path": "Biomedical_Agent_Skills/journal-submission-validator/SKILL.md",
+                  "files": [
+                    "Biomedical_Agent_Skills/journal-submission-validator/SKILL.md",
+                    "Biomedical_Agent_Skills/journal-submission-validator/template.json"
+                  ],
+                  "purpose": "Check an actual editorial submission inventory against supplied, dated requirements for a specified journal and article type.",
+                  "content": "---\r\nname: journal-submission-validator\r\ndescription: \"Check an actual editorial submission inventory against supplied, dated requirements for a specified journal and article type.\"\r\n---\r\n\r\n# journal-submission-validator\r\n\r\nRequire target journal, article type, submission stage, actual files and dated official instructions. Record rule source, version, retrieval date and specific requirement text or locator. If current requirements are unavailable, distinguish internal checks from journal compliance and mark the latter unverified.\r\n1. Inventory manuscript, title page, required statements, word counts and formats. Map main and supplemental figures/tables and legends, citations/references, Clean/Marked documents and point-by-point responses.\r\n2. Check anonymization against the applicable stage and review model, author consistency across authorized sources, ethics/data availability/COI and other applicable declarations. Do not invent approvals or author decisions.\r\n3. Record one status per requirement (PASS, FAIL, UNVERIFIED, N/A), file and location, corrective action and author decision needs. Never change authorship, scientific content or submit files.\r\nNormal: Supplied rule requires separate title page and manifest contains it.\r\nException: Policy currency unknown, so journal-specific compliance remains unverified.\r\nDo not trigger: Scientific rewriting, interpretation or actual submission.\r\n\r\nRecord the result in [template.json](template.json).\r\n"
+                }
+              ],
+              "tools": [
+                {
+                  "id": "C01",
+                  "command": "inventory",
+                  "purpose": "Inventory files",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory"
+                  ],
+                  "options": [],
+                  "output": "JSON file inventory"
+                },
+                {
+                  "id": "C02",
+                  "command": "hash-create",
+                  "purpose": "Create file manifest",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory"
+                  ],
+                  "options": [],
+                  "output": "JSON map of paths to SHA-256"
+                },
+                {
+                  "id": "C02",
+                  "command": "hash-check",
+                  "purpose": "Compare against manifest",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory",
+                    "manifest"
+                  ],
+                  "options": [],
+                  "output": "JSON added, missing and changed files"
+                },
+                {
+                  "id": "C03",
+                  "command": "figure-organize",
+                  "purpose": "Index figures",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory"
+                  ],
+                  "options": [],
+                  "output": "JSON figure classification and review index"
+                },
+                {
+                  "id": "C04",
+                  "command": "figure-atlas",
+                  "purpose": "Build figure atlas",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory",
+                    "output_pdf",
+                    "output_index"
+                  ],
+                  "options": [
+                    [
+                      "per-page",
+                      "choice"
+                    ]
+                  ],
+                  "output": "PDF, index file and JSON report"
+                },
+                {
+                  "id": "C05",
+                  "command": "image-inspect",
+                  "purpose": "Inspect image properties",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "directory"
+                  ],
+                  "options": [],
+                  "output": "JSON image observations"
+                },
+                {
+                  "id": "C06",
+                  "command": "data-audit",
+                  "purpose": "Audit CSV data",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "csv_file"
+                  ],
+                  "options": [
+                    [
+                      "key",
+                      "repeat"
+                    ],
+                    [
+                      "rules",
+                      "path"
+                    ]
+                  ],
+                  "output": "JSON audit findings"
+                },
+                {
+                  "id": "C07",
+                  "command": "compare-text",
+                  "purpose": "Compare UTF-8 text",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "before",
+                    "after"
+                  ],
+                  "options": [],
+                  "output": "JSON unified diff"
+                },
+                {
+                  "id": "C07",
+                  "command": "compare-docx",
+                  "purpose": "Compare DOCX structure",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "before",
+                    "after"
+                  ],
+                  "options": [
+                    [
+                      "markdown",
+                      "flag"
+                    ]
+                  ],
+                  "output": "JSON comparison or Markdown"
+                },
+                {
+                  "id": "C08",
+                  "command": "handover",
+                  "purpose": "Generate handover",
+                  "path": "Scientific_Research_Toolkit/toolkit.py",
+                  "version": "0.5.1",
+                  "positionals": [
+                    "state"
+                  ],
+                  "options": [
+                    [
+                      "artifact",
+                      "repeat"
+                    ]
+                  ],
+                  "output": "Markdown handover"
+                }
+              ],
+              "benchmark": {
+                "version": "0.5.1",
+                "mode": "independent",
+                "evaluation": "NOT_RUN"
+              }
+            },
+            "bindings": [
+              {
+                "stageId": "S02",
+                "taskId": "T-e8110686-fff5-4107-9b92-04f149ae19f9",
+                "skills": [
+                  "S07"
+                ],
+                "tool": {
+                  "command": "data-audit",
+                  "args": {
+                    "csv_file": "example/visits.csv",
+                    "key": "subject\nvisit",
+                    "rules": "example/audit_rules.json"
+                  },
+                  "output": "../integration/demo/c06-raw.json"
+                }
+              }
+            ]
+          },
+          "skills": [
+            "dictionary",
+            "provenance",
+            "missing"
+          ],
+          "externalSkills": [],
+          "drafts": {},
+          "preferences": {
+            "ui": "en",
+            "language": "en",
+            "format": "json"
+          }
+        }
+      },
+      "issued": null,
+      "snapshots": []
+    }
+  ]
+}

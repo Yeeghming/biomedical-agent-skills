@@ -1,0 +1,19 @@
+{
+  "design": null,
+  "population": null,
+  "observation_unit": null,
+  "exposure": null,
+  "comparator": null,
+  "outcome": null,
+  "time_horizon": null,
+  "estimand": null,
+  "method": null,
+  "dependency_structure": null,
+  "biases": null,
+  "assumptions": null,
+  "diagnostics": null,
+  "effect_checks": null,
+  "sensitivity_checks": null,
+  "evidence_status": null,
+  "recommended_review": null
+}

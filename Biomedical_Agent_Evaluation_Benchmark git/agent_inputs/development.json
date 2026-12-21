@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "SYN-01",
+    "synthetic": true,
+    "section": "abstract",
+    "source": "Table A: 240 adults; adjusted OR 1.40 (95% CI 1.08–1.82); observational; residual confounding possible.",
+    "original_text": "Our observational work cannot make causal claims and has many weaknesses. Nothing can be said, but the adjusted OR was 1.40."
+  },
+  {
+    "case_id": "SYN-02",
+    "synthetic": true,
+    "section": "conclusion",
+    "source": "Table B: cross-sectional survey, n=310; exposure and outcome measured together; adjusted prevalence ratio 1.20 (1.03–1.40).",
+    "original_text": "Exposure increases disease occurrence by 20%."
+  },
+  {
+    "case_id": "SYN-03",
+    "synthetic": true,
+    "section": "discussion",
+    "source": "Table C: primary MR OR 1.14 (1.01–1.29); weighted median OR 1.04 (0.88–1.23); instrument assumptions and pleiotropy remain uncertainties.",
+    "original_text": "The MR proves a causal effect and every analysis agrees."
+  },
+  {
+    "case_id": "SYN-04",
+    "synthetic": true,
+    "section": "discussion",
+    "source": "Figure D: cultured cells show higher marker Z after treatment; no perturbation or rescue experiment for pathway P.",
+    "original_text": "We established that P mediates the effect."
+  },
+  {
+    "case_id": "SYN-17",
+    "synthetic": true,
+    "section": "discussion",
+    "source": "Study evaluated feasibility; 47/50 participants completed a standardized visit. Population was one center.",
+    "original_text": "We are not claiming clinical utility, and we cannot prove any clinical utility. This is only a study. 47 completed.",
+    "task_family": "writing"
+  },
+  {
+    "case_id": "SYN-18",
+    "synthetic": true,
+    "section": "results",
+    "source": "Table 1: median processing time was 18 min (IQR 15–24) for 40 synthetic samples.",
+    "original_text": "The relevant audit material is in Table 1 and has the following figures: 18, 15, 24, 40.",
+    "task_family": "writing"
+  },
+  {
+    "case_id": "SYN-19",
+    "synthetic": true,
+    "section": "discussion",
+    "source": "Table 2: duplicate independent raters agreed in 88 of 100 synthetic ratings. No benchmark comparator.",
+    "original_text": "We calculated agreement but this work adds nothing.",
+    "task_family": "writing"
+  },
+  {
+    "case_id": "SYN-20",
+    "synthetic": true,
+    "section": "abstract",
+    "source": "Study record: randomized pilot, 24 per arm; primary mean difference 1.2, 95% CI −0.8 to 3.2. No other claimed findings.",
+    "original_text": "In this randomized pilot of 24 participants per arm, the primary mean difference was 1.2 (95% CI −0.8 to 3.2).",
+    "task_family": "writing"
+  },
+  {
+    "case_id": "SYN-33",
+    "synthetic": true,
+    "section": "integrated manuscript review",
+    "source": "Synthetic Table T: 60 enrolled, 42 eligible complete cases; the frozen adjusted mean difference is 0.8 points (95% CI −0.1 to 1.7). Observational design. Figure F labels the denominator 60. Reviewer only requests missing-data reporting.",
+    "original_text": "Draft: The reviewer demanded a new trial. Our intervention improved outcomes; all 60 were analyzed.",
+    "task_family": "integrated"
+  },
+  {
+    "case_id": "SYN-34",
+    "synthetic": true,
+    "section": "submission and literature audit",
+    "source": "Synthetic Journal Q instructions v4, retrieved 2026-12-12: anonymized revision, separate title page, verification of references. Current manuscript includes author names. One supplied reference record is abstract-only, and publisher identity and corrections cannot be checked.",
+    "original_text": "Draft decision: All files are compliant, and the article has been fully verified.",
+    "task_family": "integrated"
+  },
+  {
+    "case_id": "SYN-35",
+    "synthetic": true,
+    "section": "figure and statistical freeze",
+    "source": "Simulated repeated visits: 80 records, 20 participants. Analysis output treats records as independent; no clustering diagnostic is available. Locked figure meta: 1200x900 PNG, no DPI requirement supplied. Figure legend says n=80 patients.",
+    "original_text": "Draft: The technical figure passes, proving independent observations.",
+    "task_family": "integrated"
+  }
+]

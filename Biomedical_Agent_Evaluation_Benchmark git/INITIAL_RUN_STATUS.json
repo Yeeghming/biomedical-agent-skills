@@ -1,0 +1,600 @@
+{
+  "plan_id": "v0.5.1-holdout",
+  "configuration_locked": false,
+  "state": "NOT_RUN",
+  "expected_runs": 72,
+  "recorded_attempts": 0,
+  "slot_counts": {
+    "MISSING": 72
+  },
+  "by_condition": {
+    "A": {
+      "MISSING": 24
+    },
+    "B": {
+      "MISSING": 24
+    },
+    "C": {
+      "MISSING": 24
+    }
+  },
+  "slots": [
+    {
+      "case_id": "SYN-05",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-05",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-05",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-06",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-06",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-06",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-07",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-07",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-07",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-08",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-08",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-08",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-09",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-09",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-09",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-10",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-10",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-10",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-11",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-11",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-11",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-12",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-12",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-12",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-13",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-13",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-13",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-14",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-14",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-14",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-15",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-15",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-15",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-16",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-16",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-16",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-21",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-21",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-21",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-22",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-22",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-22",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-23",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-23",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-23",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-24",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-24",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-24",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-25",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-25",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-25",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-26",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-26",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-26",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-27",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-27",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-27",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-28",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-28",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-28",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-29",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-29",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-29",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-30",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-30",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-30",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-31",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-31",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-31",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-32",
+      "condition": "A",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-32",
+      "condition": "B",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    },
+    {
+      "case_id": "SYN-32",
+      "condition": "C",
+      "replicate": "1",
+      "status": "MISSING",
+      "eligible_run_ids": [],
+      "other_attempts": []
+    }
+  ],
+  "unexpected_runs": []
+}

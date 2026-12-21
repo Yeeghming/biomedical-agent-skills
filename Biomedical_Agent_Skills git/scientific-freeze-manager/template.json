@@ -1,0 +1,12 @@
+{
+  "freeze_id": null,
+  "version": null,
+  "frozen_scope": null,
+  "excluded_scope": null,
+  "manifest_reference": null,
+  "authorized_changes": null,
+  "observed_changes": null,
+  "unexpected_changes": null,
+  "verification_status": null,
+  "next_decision": null
+}
